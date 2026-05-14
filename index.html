@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub Pages Link Converter</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        input { width: 400px; padding: 8px; }
+        button { padding: 8px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>GitHub Repo to Pages URL</h2>
+    <input type="text" id="repoUrl" placeholder="https://github.com/User/Repo">
+    <button onclick="convert()">Convert</button>
+    <p>Live Site: <a id="output" href="#" target="_blank"></a></p>
+
+    <script>
+        function convert() {
+            const url = document.getElementById('repoUrl').value;
+            // Matches https://github.com/username/reponame
+            const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
+            
+            if (match) {
+                const user = match[1].toLowerCase();
+                const repo = match[2];
+                const liveUrl = `https://${user}.github.io/${repo}/`;
+                const output = document.getElementById('output');
+                output.href = liveUrl;
+                output.innerText = liveUrl;
+            } else {
+                alert("Invalid GitHub URL format.");
+            }
+        }
+    </script>
+</body>
+</html>
